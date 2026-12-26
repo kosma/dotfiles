@@ -35,9 +35,8 @@ if [[ "$EXEPATH" == 'C:\Program Files\Git' ]]; then
 		cd
 	fi
 
-	# Start gpg-agent and set the variable for automatic Yubikey handling
-	gpg-connect-agent -q /bye
-	export SSH_AUTH_SOCK="`gpgconf --list-dirs agent-ssh-socket`"
+	# use ssh-agent-bridge as the SSH agent
+	export SSH_AUTH_SOCK="$(cygpath -u "$USERPROFILE")/ssh-agent-bridge/gitbash-agent.sock"
 fi
 
 # Special handling under WSL2
