@@ -41,8 +41,8 @@ fi
 
 # Special handling under WSL2
 if [[ "$WSL_DISTRO_NAME" == "Ubuntu" ]]; then
-	# Start gpg-agent bridge
-	source dwa-socaty-szczepione-dupami.sh
+	# Start ssh-agent/gpg-agent bridge
+	source ~/.dotfiles/vsock-forwarding.sh
 fi
 
 # vim: ft=bash
