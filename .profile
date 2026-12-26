@@ -44,3 +44,5 @@ if [[ "$WSL_DISTRO_NAME" == "Ubuntu" ]]; then
 	# Start gpg-agent bridge
 	source dwa-socaty-szczepione-dupami.sh
 fi
+
+# vim: ft=bash
