@@ -35,14 +35,14 @@ if [[ "$EXEPATH" == 'C:\Program Files\Git' ]]; then
 		cd
 	fi
 
-	# use ssh-agent-bridge as the SSH agent
-	export SSH_AUTH_SOCK="$(cygpath -u "$USERPROFILE")/ssh-agent-bridge/gitbash-agent.sock"
+	# use ssh-agent-bridge as the SSH agent under Windows
+	export SSH_AUTH_SOCK="$HOME/.ssh/ssh-agent-bridge.sock"
 fi
 
 # Special handling under WSL2
 if [[ "$WSL_DISTRO_NAME" == "Ubuntu" ]]; then
 	# Start ssh-agent/gpg-agent bridge
-	source ~/.dotfiles/vsock-forwarding.sh
+	source ~/.dotfiles/wsl2/vsock-forwarding.sh
 fi
 
 # vim: ft=bash
