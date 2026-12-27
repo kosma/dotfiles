@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -ev
 
 systemctl --user mask --now gpg-agent.service gpg-agent.socket gpg-agent-ssh.socket gpg-agent-extra.socket gpg-agent-browser.socket
 
