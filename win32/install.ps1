@@ -42,6 +42,9 @@ max-cache-ttl 600
     # Open Startup folder
     explorer.exe $startup
 
+    # Install Hyper-V ports
+    Start-Process powershell.exe -Verb RunAs -Wait -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\hyperv_register.ps1`""
+
     Write-Host "`nSetup completed successfully!" -ForegroundColor Green
 }
 catch {
