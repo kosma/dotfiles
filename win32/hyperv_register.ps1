@@ -8,7 +8,12 @@ $VSOCK_PORT = 1145141919
 
 Write-Output "=== HyperV Integration Service Register Wizard ==="
 
-$result = Read-Host "Choose a port(leave it empty to generate a random one)"
+if ($args.Count -gt 0) {
+    $result = $args[0]
+} else {
+    $result = Read-Host "Choose a port (leave it empty to generate a random one)"
+}
+
 if($result -eq ""){
     $VSOCK_PORT = Get-Random
 }else{
