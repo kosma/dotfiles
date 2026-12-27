@@ -25,8 +25,8 @@ fi
 mkdir -p ~/.local/bin
 PATH="$HOME/.local/bin:$PATH"
 
-# make sure the GnuPG folder exists in any case
-mkdir -m 700 -p ~/.gnupg
+# make sure the SSH/GnuPG folders exist in any case
+mkdir -m 700 -p ~/.ssh ~/.gnupg
 
 # Special handling under Git Bash
 if [[ "$EXEPATH" == 'C:\Program Files\Git' ]]; then
